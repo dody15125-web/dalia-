@@ -1,0 +1,1091 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>مفاجأة خاصة لـ داليا</title>
+
+  <!-- Google Fonts: Playfair Display, Amiri & Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,600&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --bg-porcelain: #FFFDFD;
+      --baby-pink: #FDE4EC;
+      --baby-pink-deep: #F8C8DC;
+      --blush-rose: #E89BAE;
+      --rose-accent: #C96A84;
+      --champagne-gold: #D4AF37;
+      --text-main: #4A353B;
+      --text-muted: #7C5E67;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Tajawal', sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 12% 18%, rgba(253, 228, 236, 0.9) 0%, transparent 45%),
+        radial-gradient(circle at 88% 12%, rgba(248, 200, 220, 0.55) 0%, transparent 42%),
+        radial-gradient(circle at 50% 90%, rgba(253, 228, 236, 0.75) 0%, transparent 50%),
+        var(--bg-porcelain);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .font-editorial {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .font-amiri {
+      font-family: 'Amiri', serif;
+    }
+
+    /* طبقة الورد الأبيض والبيبي بينك المتساقط */
+    .petals-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .petal-item {
+      position: absolute;
+      top: -60px;
+      opacity: 0;
+      animation: fallAndSway linear infinite;
+      will-change: transform, opacity;
+      filter: drop-shadow(0 4px 10px rgba(232, 155, 174, 0.25));
+    }
+
+    @keyframes fallAndSway {
+      0% {
+        transform: translateY(-20px) translateX(0px) rotate(0deg) scale(0.9);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.92;
+      }
+      50% {
+        transform: translateY(50vh) translateX(28px) rotate(140deg) scale(1);
+        opacity: 0.85;
+      }
+      88% {
+        opacity: 0.75;
+      }
+      100% {
+        transform: translateY(112vh) translateX(-18px) rotate(290deg) scale(0.88);
+        opacity: 0;
+      }
+    }
+
+    /* البطاقات الزجاجية الفاخرة */
+    .luxury-card {
+      background: rgba(255, 253, 253, 0.86);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(232, 155, 174, 0.38);
+      box-shadow:
+        0 24px 60px rgba(201, 106, 132, 0.11),
+        0 4px 20px rgba(212, 175, 55, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    /* إطار الرسالة بأسلوب الدعوات الفاخرة */
+    .stationery-card {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFF9FB 100%);
+      border: 1px solid rgba(212, 175, 55, 0.38);
+      box-shadow:
+        inset 0 0 0 6px rgba(255, 255, 255, 0.95),
+        inset 0 0 0 7px rgba(248, 200, 220, 0.65),
+        0 12px 32px rgba(201, 106, 132, 0.07);
+    }
+
+    /* الأزرار الناعمة */
+    .btn-blush {
+      background: linear-gradient(135deg, #F0A6B8 0%, #D97A94 100%);
+      color: #FFFFFF;
+      box-shadow: 0 10px 24px rgba(217, 122, 148, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-blush:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px rgba(217, 122, 148, 0.4);
+      filter: brightness(1.03);
+    }
+
+    .btn-blush:active {
+      transform: scale(0.97);
+    }
+
+    /* اهتزاز عند خطأ كلمة السر */
+    @keyframes shakeSoft {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    .shake-error {
+      animation: shakeSoft 0.45s ease-in-out;
+    }
+
+    /* ظهور أنيق */
+    @keyframes revealGentle {
+      0% {
+        opacity: 0;
+        transform: translateY(24px) scale(0.97);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .reveal-animation {
+      animation: revealGentle 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* أعمدة الإيكولايزر للموسيقى */
+    .eq-bar {
+      width: 2.5px;
+      height: 13px;
+      background: linear-gradient(to top, #D97A94, #D4AF37);
+      border-radius: 999px;
+      transform-origin: bottom;
+      transform: scaleY(0.25);
+      transition: transform 0.2s ease;
+    }
+
+    .playing .eq-bar {
+      animation: eqPulse 0.75s ease-in-out infinite alternate;
+    }
+
+    .playing .eq-bar:nth-child(2) { animation-delay: 0.14s; animation-duration: 0.6s; }
+    .playing .eq-bar:nth-child(3) { animation-delay: 0.28s; animation-duration: 0.85s; }
+    .playing .eq-bar:nth-child(4) { animation-delay: 0.4s; animation-duration: 0.68s; }
+
+    @keyframes eqPulse {
+      0% { transform: scaleY(0.22); }
+      100% { transform: scaleY(1); }
+    }
+
+    /* إطارات البولارويد الفاخرة */
+    .polaroid {
+      position: relative;
+      background: #FFFFFF;
+      padding: 9px 9px 14px 9px;
+      border-radius: 12px;
+      border: 1px solid rgba(232, 155, 174, 0.35);
+      box-shadow: 0 12px 28px rgba(201, 106, 132, 0.11);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    .polaroid:hover {
+      transform: rotate(0deg) translateY(-3px) !important;
+      box-shadow: 0 18px 34px rgba(201, 106, 132, 0.18);
+      z-index: 6;
+    }
+
+    .polaroid-1 { transform: rotate(-2.2deg); }
+    .polaroid-2 { transform: rotate(1.8deg); }
+    .polaroid-3 { transform: rotate(-1.4deg); }
+
+    /* ستيكر الشريط اللاصق الوردي فوق كل صورة */
+    .washi-tape {
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 58px;
+      height: 18px;
+      background: linear-gradient(90deg, rgba(253, 228, 236, 0.92), rgba(248, 200, 220, 0.85));
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 3px;
+      box-shadow: 0 2px 6px rgba(201, 106, 132, 0.12);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    /* الكابشن القابل للتعديل */
+    .editable-caption {
+      outline: none;
+      border-radius: 8px;
+      padding: 4px 6px;
+      border: 1px dashed transparent;
+      transition: background 0.2s ease, border-color 0.2s ease;
+      cursor: text;
+      word-break: break-word;
+    }
+
+    .editable-caption:hover {
+      background: #FFF5F8;
+      border-color: rgba(232, 155, 174, 0.55);
+    }
+
+    .editable-caption:focus {
+      background: #FFF7FA;
+      border-color: #D97A94;
+      box-shadow: 0 0 0 3px rgba(248, 200, 220, 0.35);
+    }
+
+    /* الشمعة والكيكة */
+    .candle-area {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .flame {
+      width: 15px;
+      height: 24px;
+      background: radial-gradient(ellipse at bottom, #FFFBE0 0%, #FFD166 50%, #F4A261 100%);
+      border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+      box-shadow: 0 0 16px rgba(255, 209, 102, 0.9), 0 0 30px rgba(244, 162, 97, 0.45);
+      transform-origin: center bottom;
+      animation: flicker 0.2s infinite alternate ease-in-out;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .flame.blown-out {
+      opacity: 0;
+      transform: scale(0.15) translateY(-10px);
+      animation: none;
+    }
+
+    @keyframes flicker {
+      0% { transform: scale(1) rotate(-2deg); }
+      100% { transform: scale(1.06, 0.94) rotate(2deg); }
+    }
+
+    .smoke {
+      position: absolute;
+      top: -12px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(180, 160, 168, 0.5);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .smoke.active {
+      animation: smokeUp 1.6s ease-out forwards;
+    }
+
+    @keyframes smokeUp {
+      0% { opacity: 0.7; transform: translateY(0) scale(0.7); }
+      100% { opacity: 0; transform: translateY(-40px) translateX(10px) scale(2.8); }
+    }
+
+    /* كانفاس بتلات الكونفيتي */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    /* نافذة تكبير الصورة */
+    .lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(74, 53, 59, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .lightbox-backdrop.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* إخفاء شريط التمرير بشكل أنيق */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #F8C8DC;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center p-4 sm:p-6 min-h-screen">
+
+  <!-- كانفاس بتلات الكونفيتي -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- خلفية الورد الأبيض والبيبي بينك المتساقط -->
+  <div id="petals-layer" class="petals-layer" aria-hidden="true"></div>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="relative z-10 w-full max-w-lg mx-auto my-4">
+
+    <!-- 1. شاشة القفل الفاخرة -->
+    <section id="lock-screen" class="luxury-card rounded-[2rem] p-8 sm:p-10 text-center relative overflow-hidden">
+      <!-- باقة ورد رقيقة في الزاوية العلوية اليمنى -->
+      <svg class="absolute -top-6 -right-6 w-32 h-32 opacity-90 pointer-events-none" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <path d="M90 10C75 35 60 50 35 62" stroke="#B7C8B5" stroke-width="2" stroke-linecap="round"/>
+        <ellipse cx="68" cy="40" rx="12" ry="6" transform="rotate(-35 68 40)" fill="#DCE6D9"/>
+        <ellipse cx="52" cy="54" rx="10" ry="5" transform="rotate(15 52 54)" fill="#CFE0CB"/>
+        <!-- وردة بيبي بينك -->
+        <g transform="translate(88,36)">
+          <circle cx="0" cy="-9" r="9" fill="#FDE4EC"/>
+          <circle cx="8" cy="-3" r="9" fill="#F8C8DC"/>
+          <circle cx="5" cy="7" r="9" fill="#FDE4EC"/>
+          <circle cx="-6" cy="7" r="9" fill="#F8C8DC"/>
+          <circle cx="-8" cy="-3" r="9" fill="#FDE4EC"/>
+          <circle cx="0" cy="0" r="5" fill="#FFFDFD"/>
+          <circle cx="0" cy="0" r="2.2" fill="#D4AF37"/>
+        </g>
+        <!-- وردة بيضاء -->
+        <g transform="translate(56,22) scale(0.78)">
+          <circle cx="0" cy="-9" r="9" fill="#FFFFFF"/>
+          <circle cx="8" cy="-3" r="9" fill="#FFF4F7"/>
+          <circle cx="5" cy="7" r="9" fill="#FFFFFF"/>
+          <circle cx="-6" cy="7" r="9" fill="#FFF4F7"/>
+          <circle cx="-8" cy="-3" r="9" fill="#FFFFFF"/>
+          <circle cx="0" cy="0" r="3" fill="#E8C97A"/>
+        </g>
+      </svg>
+
+      <!-- باقة ورد رقيقة في الزاوية السفلية اليسرى -->
+      <svg class="absolute -bottom-6 -left-6 w-28 h-28 opacity-85 pointer-events-none rotate-180" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <path d="M90 10C75 35 60 50 35 62" stroke="#B7C8B5" stroke-width="2" stroke-linecap="round"/>
+        <ellipse cx="68" cy="40" rx="12" ry="6" transform="rotate(-35 68 40)" fill="#DCE6D9"/>
+        <g transform="translate(82,36) scale(0.9)">
+          <circle cx="0" cy="-9" r="9" fill="#FFFFFF"/>
+          <circle cx="8" cy="-3" r="9" fill="#FDE4EC"/>
+          <circle cx="5" cy="7" r="9" fill="#FFFFFF"/>
+          <circle cx="-6" cy="7" r="9" fill="#FDE4EC"/>
+          <circle cx="-8" cy="-3" r="9" fill="#FFFFFF"/>
+          <circle cx="0" cy="0" r="2.5" fill="#D4AF37"/>
+        </g>
+      </svg>
+
+      <!-- ختم الحرف (Monogram) -->
+      <div class="relative w-20 h-20 mx-auto mb-5 rounded-full bg-gradient-to-br from-white via-[#FFF5F8] to-[#FDE4EC] border border-[#E89BAE]/50 shadow-sm flex items-center justify-center">
+        <span class="font-editorial italic text-3xl font-semibold text-[#C96A84]">D</span>
+        <span class="absolute -bottom-1 -right-1 text-base" aria-hidden="true">🌸</span>
+      </div>
+
+      <p class="text-[11px] font-bold tracking-[0.22em] text-[#D4AF37] uppercase mb-2" dir="ltr">
+        A Private Birthday Letter
+      </p>
+      <h1 class="font-amiri text-3xl sm:text-4xl font-bold text-[#4A353B] mb-2">
+        مفاجأة خاصة لـ داليا
+      </h1>
+      <p class="text-sm text-[#7C5E67] mb-7">
+        أدخلي التاريخ السري لفتح الرسالة وتشغيل الأغنية
+      </p>
+
+      <form id="unlock-form" class="space-y-4 max-w-xs mx-auto relative z-10" novalidate>
+        <input
+          id="password-input"
+          type="text"
+          inputmode="text"
+          autocomplete="off"
+          placeholder="مثال: 1/1"
+          aria-label="كلمة السر"
+          class="w-full text-center text-lg font-bold tracking-[0.2em] py-3.5 px-5 rounded-full bg-white/95 border border-[#E89BAE]/60 text-[#4A353B] placeholder-[#CFAFBB] shadow-inner focus:outline-none focus:border-[#C96A84] focus:ring-4 focus:ring-[#F8C8DC]/45 transition-all"
+        />
+
+        <p id="error-msg" class="text-sm font-semibold text-[#C96A84] min-h-[1.25rem] opacity-0 transition-opacity duration-200">
+          حاولي تاني يا روحي 💕
+        </p>
+
+        <button
+          type="submit"
+          class="btn-blush w-full py-3.5 px-6 rounded-full font-bold text-base flex items-center justify-center gap-2"
+        >
+          <span>افتحي المفاجأة</span>
+          <span aria-hidden="true">🤍</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- 2. شاشة بطاقة عيد الميلاد الرئيسية -->
+    <section id="card-screen" class="hidden space-y-5">
+
+      <!-- شريط مشغل الموسيقى العائم (يشتغل تلقائيًا بمجرد فتح القفل) -->
+      <div id="music-bar" class="luxury-card rounded-full px-3.5 py-2.5 flex items-center justify-between gap-2.5 sticky top-3 z-30">
+        <button
+          id="music-toggle-btn"
+          type="button"
+          aria-label="تشغيل أو إيقاف الأغنية"
+          class="w-10 h-10 shrink-0 rounded-full btn-blush flex items-center justify-center"
+        >
+          <svg id="play-icon" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+          <svg id="pause-icon" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+          </svg>
+        </button>
+
+        <div class="flex-1 min-w-0 text-right">
+          <div class="flex items-center justify-between gap-2">
+            <p id="track-title" class="text-xs sm:text-sm font-bold text-[#4A353B] truncate">
+              لحن عيد ميلاد سعيد 🤍
+            </p>
+            <div class="flex items-end gap-[2.5px] h-3.5 shrink-0" aria-hidden="true">
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+            </div>
+          </div>
+          <div class="w-full h-1 mt-1 bg-[#FDE4EC] rounded-full overflow-hidden">
+            <div id="music-progress" class="h-full w-0 bg-gradient-to-l from-[#D97A94] to-[#D4AF37] rounded-full transition-all duration-150"></div>
+          </div>
+        </div>
+
+        <label class="cursor-pointer shrink-0 px-3 py-1.5 rounded-full bg-[#FFF5F8] border border-[#E89BAE]/50 text-[#C96A84] text-[11px] font-bold hover:bg-[#FDE4EC] transition-colors">
+          أغنية MP3
+          <input id="audio-upload-input" type="file" accept="audio/*" class="hidden" />
+        </label>
+        <audio id="custom-audio" class="hidden"></audio>
+      </div>
+
+      <!-- البطاقة الرئيسية -->
+      <div class="luxury-card rounded-[2rem] p-6 sm:p-8 text-center relative overflow-hidden">
+        <!-- إكليل ورد أبيض وبيبي بينك علوي -->
+        <svg class="w-56 h-14 mx-auto -mt-2 mb-1 opacity-95" viewBox="0 0 220 56" fill="none" aria-hidden="true">
+          <path d="M20 34 Q110 8 200 34" stroke="#B7C8B5" stroke-width="1.6" stroke-linecap="round"/>
+          <ellipse cx="62" cy="24" rx="10" ry="4.5" transform="rotate(-18 62 24)" fill="#DCE6D9"/>
+          <ellipse cx="158" cy="24" rx="10" ry="4.5" transform="rotate(18 158 24)" fill="#DCE6D9"/>
+          <ellipse cx="86" cy="18" rx="9" ry="4" transform="rotate(-10 86 18)" fill="#E6EFE4"/>
+          <ellipse cx="134" cy="18" rx="9" ry="4" transform="rotate(10 134 18)" fill="#E6EFE4"/>
+          <!-- وردة وسطى بيبي بينك -->
+          <g transform="translate(110,20)">
+            <circle cx="0" cy="-7" r="7" fill="#FDE4EC"/>
+            <circle cx="6.5" cy="-2" r="7" fill="#F8C8DC"/>
+            <circle cx="4" cy="5.5" r="7" fill="#FDE4EC"/>
+            <circle cx="-4.5" cy="5.5" r="7" fill="#F8C8DC"/>
+            <circle cx="-6.5" cy="-2" r="7" fill="#FDE4EC"/>
+            <circle cx="0" cy="0" r="2.6" fill="#D4AF37"/>
+          </g>
+          <!-- وردتان بيضاوان -->
+          <g transform="translate(76,22) scale(0.75)">
+            <circle cx="0" cy="-7" r="7" fill="#FFFFFF"/>
+            <circle cx="6.5" cy="-2" r="7" fill="#FFF3F6"/>
+            <circle cx="4" cy="5.5" r="7" fill="#FFFFFF"/>
+            <circle cx="-4.5" cy="5.5" r="7" fill="#FFF3F6"/>
+            <circle cx="-6.5" cy="-2" r="7" fill="#FFFFFF"/>
+            <circle cx="0" cy="0" r="2.5" fill="#E8C97A"/>
+          </g>
+          <g transform="translate(144,22) scale(0.75)">
+            <circle cx="0" cy="-7" r="7" fill="#FFFFFF"/>
+            <circle cx="6.5" cy="-2" r="7" fill="#FFF3F6"/>
+            <circle cx="4" cy="5.5" r="7" fill="#FFFFFF"/>
+            <circle cx="-4.5" cy="5.5" r="7" fill="#FFF3F6"/>
+            <circle cx="-6.5" cy="-2" r="7" fill="#FFFFFF"/>
+            <circle cx="0" cy="0" r="2.5" fill="#E8C97A"/>
+          </g>
+        </svg>
+
+        <!-- ترويسة العنوان -->
+        <span class="inline-block px-4 py-1 rounded-full bg-[#FFF5F8] border border-[#E89BAE]/40 text-[#C96A84] text-xs font-bold tracking-widest mb-3">
+          4 / 4
+        </span>
+
+        <h1 class="font-editorial italic text-4xl sm:text-5xl font-semibold text-[#C96A84] leading-tight mb-2" dir="ltr">
+          Happy birthday ya ro7y
+        </h1>
+        <h2 class="font-amiri text-2xl sm:text-3xl font-bold text-[#4A353B] mb-6">
+          كل سنة وإنتي طيبة يا داليا
+        </h2>
+
+        <!-- بطاقة الرسالة -->
+        <div class="stationery-card rounded-3xl p-6 sm:p-7 mb-8 text-right relative">
+          <div class="flex items-center justify-center gap-3 mb-4 text-[#D4AF37]">
+            <span class="h-[1px] w-12 bg-gradient-to-l from-[#E89BAE] to-transparent"></span>
+            <span class="text-sm" aria-hidden="true">✿</span>
+            <span class="h-[1px] w-12 bg-gradient-to-r from-[#E89BAE] to-transparent"></span>
+          </div>
+
+          <p class="font-amiri text-xl font-bold text-[#C96A84] mb-3">
+            إلى أجمل داليا،
+          </p>
+          <p class="text-sm sm:text-base text-[#5B4149] leading-8 mb-3">
+            في يوم ميلادك حبيت أعملك حاجة بسيطة وناعمـة زيك ومعمولة ليكي لوحدك، عشان أقولك كل سنة وإنتي منوّرة الدنيا بضحكتك وبوجودك الحلو.
+          </p>
+          <p class="text-sm sm:text-base text-[#5B4149] leading-8">
+            بتمنالك سنة جديدة مليانة فرحة وراحة بال ونجاح، وأيام بيضا وهادية تشبه قلبك الطيب. يارب دايمًا تبقي مبسوطة ومحققة كل اللي بتتمنيه يا روحي.
+          </p>
+
+          <div class="mt-5 text-left">
+            <span class="font-amiri italic text-lg font-bold text-[#C96A84]">عيد ميلاد سعيد 🤍</span>
+          </div>
+        </div>
+
+        <!-- معرض الصور (ذكرياتنا الحلوة) مع كابشن قابل للتعديل -->
+        <div class="mb-8">
+          <div class="flex items-center justify-center gap-2 mb-1">
+            <span class="text-[#E89BAE]" aria-hidden="true">✿</span>
+            <h3 class="font-amiri text-2xl font-bold text-[#4A353B]">
+              ذكرياتنا الحلوة
+            </h3>
+            <span class="text-[#E89BAE]" aria-hidden="true">✿</span>
+          </div>
+          <p class="text-xs text-[#8C6E77] mb-6">
+            دوسي على الكلام اللي تحت الصورة عشان تعدّليه وتكتبي اللي تحبيه ✍️
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-4 items-start">
+            <!-- صورة 1 -->
+            <div class="polaroid polaroid-1">
+              <div class="washi-tape" aria-hidden="true"></div>
+              <div class="relative w-full aspect-square rounded-lg overflow-hidden bg-gradient-to-br from-[#FFF9FB] to-[#FDE4EC] border border-[#F8C8DC]/60 flex items-center justify-center">
+                <img id="photo-img-1" src="" alt="ذكرى 1" class="hidden w-full h-full object-cover cursor-pointer" />
+                <div id="photo-placeholder-1" class="text-center p-2">
+                  <span class="text-2xl block mb-1.5" aria-hidden="true">🤍</span>
+                  <label class="cursor-pointer inline-block px-3 py-1.5 rounded-full bg-white border border-[#E89BAE]/60 text-[11px] font-bold text-[#C96A84] shadow-sm hover:bg-[#FFF5F8] transition-colors">
+                    + إضافة صورة
+                    <input type="file" accept="image/*" class="hidden photo-upload-input" data-slot="1" />
+                  </label>
+                </div>
+                <label id="photo-change-1" class="hidden cursor-pointer absolute bottom-1.5 left-1.5 w-7 h-7 rounded-full bg-white/95 text-[#C96A84] shadow flex items-center justify-center text-xs hover:bg-white" title="تغيير الصورة">
+                  ✏️
+                  <input type="file" accept="image/*" class="hidden photo-upload-input" data-slot="1" />
+                </label>
+              </div>
+              <p
+                id="caption-1"
+                contenteditable="true"
+                spellcheck="false"
+                data-slot="1"
+                aria-label="تعديل تعليق الصورة الأولى"
+                class="editable-caption mt-2.5 text-xs font-bold text-[#5B4149]"
+              >أحلى ضحكة في الدنيا</p>
+            </div>
+
+            <!-- صورة 2 -->
+            <div class="polaroid polaroid-2">
+              <div class="washi-tape" aria-hidden="true"></div>
+              <div class="relative w-full aspect-square rounded-lg overflow-hidden bg-gradient-to-br from-[#FFFFFF] to-[#FCE9F0] border border-[#F8C8DC]/60 flex items-center justify-center">
+                <img id="photo-img-2" src="" alt="ذكرى 2" class="hidden w-full h-full object-cover cursor-pointer" />
+                <div id="photo-placeholder-2" class="text-center p-2">
+                  <span class="text-2xl block mb-1.5" aria-hidden="true">🌸</span>
+                  <label class="cursor-pointer inline-block px-3 py-1.5 rounded-full bg-white border border-[#E89BAE]/60 text-[11px] font-bold text-[#C96A84] shadow-sm hover:bg-[#FFF5F8] transition-colors">
+                    + إضافة صورة
+                    <input type="file" accept="image/*" class="hidden photo-upload-input" data-slot="2" />
+                  </label>
+                </div>
+                <label id="photo-change-2" class="hidden cursor-pointer absolute bottom-1.5 left-1.5 w-7 h-7 rounded-full bg-white/95 text-[#C96A84] shadow flex items-center justify-center text-xs hover:bg-white" title="تغيير الصورة">
+                  ✏️
+                  <input type="file" accept="image/*" class="hidden photo-upload-input" data-slot="2" />
+                </label>
+              </div>
+              <p
+                id="caption-2"
+                contenteditable="true"
+                spellcheck="false"
+                data-slot="2"
+                aria-label="تعديل تعليق الصورة الثانية"
+                class="editable-caption mt-2.5 text-xs font-bold text-[#5B4149]"
+              >يوم ما يتنسيش</p>
+            </div>
+
+            <!-- صورة 3 -->
+            <div class="polaroid polaroid-3">
+              <div class="washi-tape" aria-hidden="true"></div>
+              <div class="relative w-full aspect-square rounded-lg overflow-hidden bg-gradient-to-br from-[#FFF9FB] to-[#FDE4EC] border border-[#F8C8DC]/60 flex items-center justify-center">
+                <img id="photo-img-3" src="" alt="ذكرى 3" class="hidden w-full h-full object-cover cursor-pointer" />
+                <div id="photo-placeholder-3" class="text-center p-2">
+                  <span class="text-2xl block mb-1.5" aria-hidden="true">✿</span>
+                  <label class="cursor-pointer inline-block px-3 py-1.5 rounded-full bg-white border border-[#E89BAE]/60 text-[11px] font-bold text-[#C96A84] shadow-sm hover:bg-[#FFF5F8] transition-colors">
+                    + إضافة صورة
+                    <input type="file" accept="image/*" class="hidden photo-upload-input" data-slot="3" />
+                  </label>
+                </div>
+                <label id="photo-change-3" class="hidden cursor-pointer absolute bottom-1.5 left-1.5 w-7 h-7 rounded-full bg-white/95 text-[#C96A84] shadow flex items-center justify-center text-xs hover:bg-white" title="تغيير الصورة">
+                  ✏️
+                  <input type="file" accept="image/*" class="hidden photo-upload-input" data-slot="3" />
+                </label>
+              </div>
+              <p
+                id="caption-3"
+                contenteditable="true"
+                spellcheck="false"
+                data-slot="3"
+                aria-label="تعديل تعليق الصورة الثالثة"
+                class="editable-caption mt-2.5 text-xs font-bold text-[#5B4149]"
+              >دايمًا سوا يا روحي</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- قسم الشمعة التفاعلية -->
+        <div class="rounded-3xl bg-gradient-to-b from-[#FFF9FB] to-[#FDE4EC]/70 border border-[#F8C8DC] p-6 mb-5">
+          <div id="candle-tap" class="candle-area relative mb-3" role="button" tabindex="0" aria-label="اضغطي لإطفاء الشمعة">
+            <div id="smoke" class="smoke"></div>
+            <div id="flame" class="flame"></div>
+            <div class="w-[2px] h-2 bg-[#6D4C57]"></div>
+            <!-- جسم الشمعة -->
+            <div class="w-5 h-12 rounded-t-md bg-gradient-to-r from-[#FFFFFF] via-[#FDE4EC] to-[#F8C8DC] border border-[#E89BAE]/40"></div>
+            <!-- كيكة صغيرة أنيقة -->
+            <div class="w-24 h-7 -mt-[1px] rounded-t-xl bg-white border border-[#E89BAE]/45 shadow-sm flex items-center justify-around px-2">
+              <span class="w-2 h-2 rounded-full bg-[#F8C8DC]"></span>
+              <span class="w-2 h-2 rounded-full bg-[#FDE4EC]"></span>
+              <span class="w-2 h-2 rounded-full bg-[#F8C8DC]"></span>
+            </div>
+            <div class="w-28 h-2.5 rounded-full bg-[#F5E4B8] border border-[#D4AF37]/40 shadow-sm"></div>
+          </div>
+
+          <p id="wish-message" class="hidden text-sm sm:text-base font-bold text-[#C96A84] mb-3">
+            يارب كل أمنياتك تتحقق السنة دي يا داليا 🤍
+          </p>
+
+          <button
+            id="blow-btn"
+            type="button"
+            class="btn-blush w-full sm:w-auto min-w-[220px] py-3 px-6 rounded-full font-bold text-sm"
+          >
+            تمنّي أمنية واطفي الشمعة
+          </button>
+        </div>
+
+        <!-- أزرار التحكم السفلية -->
+        <div class="flex items-center justify-center gap-3">
+          <button
+            id="replay-btn"
+            type="button"
+            class="flex-1 py-2.5 px-4 rounded-full bg-white border border-[#E89BAE]/50 text-[#7C5E67] text-xs sm:text-sm font-bold hover:bg-[#FFF5F8] transition-colors"
+          >
+            عيدي نثر الورد
+          </button>
+          <button
+            id="lock-btn"
+            type="button"
+            class="flex-1 py-2.5 px-4 rounded-full bg-white border border-[#F8C8DC] text-[#C96A84] text-xs sm:text-sm font-bold hover:bg-[#FFF5F8] transition-colors"
+          >
+            اقفلي الرسالة
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- نافذة تكبير الصورة -->
+  <div id="lightbox" class="lightbox-backdrop" role="dialog" aria-modal="true" aria-label="معاينة الصورة">
+    <div class="relative max-w-sm w-full bg-white p-3 pb-5 rounded-3xl shadow-2xl border border-[#F8C8DC]">
+      <button
+        id="lightbox-close"
+        type="button"
+        aria-label="إغلاق الصورة"
+        class="absolute -top-3 -left-3 w-9 h-9 rounded-full bg-[#C96A84] text-white font-bold shadow-md flex items-center justify-center"
+      >
+        ×
+      </button>
+      <img id="lightbox-img" src="" alt="صورة مكبّرة" class="w-full max-h-[70vh] object-contain rounded-2xl bg-[#FFF9FB]" />
+      <p id="lightbox-caption" class="mt-3 text-center text-sm font-bold text-[#4A353B]"></p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // 1. إنشاء ورد أبيض وبيبي بينك SVG طافي في الخلفية
+      const petalsLayer = document.getElementById('petals-layer');
+
+      function createFlowerSVG(isWhite, size) {
+        const outer = isWhite ? '#FFFFFF' : '#FDE4EC';
+        const alt = isWhite ? '#FFF3F6' : '#F8C8DC';
+        const center = isWhite ? '#E8C97A' : '#FFFFFF';
+        return `
+          <svg width="${size}" height="${size}" viewBox="0 0 40 40" fill="none">
+            <circle cx="20" cy="11" r="8" fill="${outer}"/>
+            <circle cx="29" cy="17.5" r="8" fill="${alt}"/>
+            <circle cx="25.5" cy="27.5" r="8" fill="${outer}"/>
+            <circle cx="14.5" cy="27.5" r="8" fill="${alt}"/>
+            <circle cx="11" cy="17.5" r="8" fill="${outer}"/>
+            <circle cx="20" cy="20" r="4" fill="${center}"/>
+          </svg>
+        `;
+      }
+
+      function createSinglePetalSVG(isWhite, size) {
+        const fill = isWhite ? '#FFFFFF' : '#F9D3E2';
+        return `
+          <svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2C17 6 20 12 12 22C4 12 7 6 12 2Z" fill="${fill}" fill-opacity="0.92"/>
+          </svg>
+        `;
+      }
+
+      function initFloatingFlowers() {
+        petalsLayer.innerHTML = '';
+        for (let i = 0; i < 20; i++) {
+          const el = document.createElement('div');
+          el.className = 'petal-item';
+          const isWhite = Math.random() > 0.45;
+          const isFullFlower = i % 2 === 0;
+          const size = isFullFlower ? (20 + Math.random() * 14) : (14 + Math.random() * 10);
+
+          el.innerHTML = isFullFlower
+            ? createFlowerSVG(isWhite, size)
+            : createSinglePetalSVG(isWhite, size);
+
+          el.style.left = Math.random() * 96 + '%';
+          el.style.animationDuration = (11 + Math.random() * 10) + 's';
+          el.style.animationDelay = (-Math.random() * 16) + 's';
+          petalsLayer.appendChild(el);
+        }
+      }
+      initFloatingFlowers();
+
+      // 2. نثر بتلات كونفيتي أبيض وبيبي بينك وذهبي
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      let petals = [];
+      let rafId = null;
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      const confettiPalette = ['#FFFFFF', '#FDE4EC', '#F8C8DC', '#E89BAE', '#E8C97A'];
+
+      function launchPetalBurst(count = 95) {
+        for (let i = 0; i < count; i++) {
+          petals.push({
+            x: Math.random() * canvas.width,
+            y: -20 - Math.random() * canvas.height * 0.35,
+            r: 5 + Math.random() * 5,
+            color: confettiPalette[Math.floor(Math.random() * confettiPalette.length)],
+            vx: (Math.random() - 0.5) * 3.5,
+            vy: 2 + Math.random() * 3.5,
+            angle: Math.random() * 360,
+            spin: (Math.random() - 0.5) * 8,
+            opacity: 1
+          });
+        }
+        if (!rafId) animatePetals();
+      }
+
+      function animatePetals() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = petals.length - 1; i >= 0; i--) {
+          const p = petals[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.angle += p.spin;
+          if (p.y > canvas.height * 0.78) p.opacity -= 0.02;
+
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.opacity);
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.angle * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.r, p.r * 0.55, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+
+          if (p.opacity <= 0 || p.y > canvas.height + 30) {
+            petals.splice(i, 1);
+          }
+        }
+        if (petals.length > 0) {
+          rafId = requestAnimationFrame(animatePetals);
+        } else {
+          rafId = null;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+
+      // 3. مشغل الموسيقى (تشغيل تلقائي بمجرد إدخال كلمة السر)
+      const musicBar = document.getElementById('music-bar');
+      const musicToggleBtn = document.getElementById('music-toggle-btn');
+      const playIcon = document.getElementById('play-icon');
+      const pauseIcon = document.getElementById('pause-icon');
+      const trackTitle = document.getElementById('track-title');
+      const musicProgress = document.getElementById('music-progress');
+      const audioUploadInput = document.getElementById('audio-upload-input');
+      const customAudio = document.getElementById('custom-audio');
+
+      let isPlaying = false;
+      let useCustomAudio = false;
+      let audioCtx = null;
+      let melodyTimer = null;
+      let noteIndex = 0;
+
+      const birthdayMelody = [
+        { f: 261.63, d: 360 }, { f: 261.63, d: 210 }, { f: 293.66, d: 520 }, { f: 261.63, d: 520 }, { f: 349.23, d: 520 }, { f: 329.63, d: 920 },
+        { f: 261.63, d: 360 }, { f: 261.63, d: 210 }, { f: 293.66, d: 520 }, { f: 261.63, d: 520 }, { f: 392.00, d: 520 }, { f: 349.23, d: 920 },
+        { f: 261.63, d: 360 }, { f: 261.63, d: 210 }, { f: 523.25, d: 520 }, { f: 440.00, d: 520 }, { f: 349.23, d: 520 }, { f: 329.63, d: 520 }, { f: 293.66, d: 820 },
+        { f: 466.16, d: 360 }, { f: 466.16, d: 210 }, { f: 440.00, d: 520 }, { f: 349.23, d: 520 }, { f: 392.00, d: 520 }, { f: 349.23, d: 1050 }
+      ];
+
+      function updateMusicUI(playing) {
+        isPlaying = playing;
+        if (playing) {
+          musicBar.classList.add('playing');
+          playIcon.classList.add('hidden');
+          pauseIcon.classList.remove('hidden');
+        } else {
+          musicBar.classList.remove('playing');
+          playIcon.classList.remove('hidden');
+          pauseIcon.classList.add('hidden');
+        }
+      }
+
+      function playMusicBoxStep() {
+        if (!isPlaying || useCustomAudio) return;
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const note = birthdayMelody[noteIndex];
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(note.f, now);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.16, now + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + note.d / 1000 + 0.28);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + note.d / 1000 + 0.3);
+
+        musicProgress.style.width = ((noteIndex + 1) / birthdayMelody.length) * 100 + '%';
+        noteIndex = (noteIndex + 1) % birthdayMelody.length;
+        melodyTimer = setTimeout(playMusicBoxStep, note.d);
+      }
+
+      function startMusic() {
+        if (isPlaying) return;
+        updateMusicUI(true);
+        if (useCustomAudio && customAudio.src) {
+          customAudio.play().catch(() => updateMusicUI(false));
+        } else {
+          playMusicBoxStep();
+        }
+      }
+
+      function stopMusic() {
+        if (melodyTimer) {
+          clearTimeout(melodyTimer);
+          melodyTimer = null;
+        }
+        customAudio.pause();
+        updateMusicUI(false);
+      }
+
+      musicToggleBtn.addEventListener('click', function () {
+        if (isPlaying) stopMusic();
+        else startMusic();
+      });
+
+      customAudio.addEventListener('timeupdate', function () {
+        if (useCustomAudio && customAudio.duration) {
+          musicProgress.style.width = (customAudio.currentTime / customAudio.duration) * 100 + '%';
+        }
+      });
+
+      customAudio.addEventListener('ended', function () {
+        musicProgress.style.width = '0%';
+        updateMusicUI(false);
+      });
+
+      audioUploadInput.addEventListener('change', function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        stopMusic();
+        customAudio.src = URL.createObjectURL(file);
+        useCustomAudio = true;
+        trackTitle.textContent = file.name.replace(/\.[^/.]+$/, '');
+        musicProgress.style.width = '0%';
+        startMusic();
+      });
+
+      // 4. منطق شاشة القفل (يُشغّل الأغنية تلقائيًا فور الفتح)
+      const lockScreen = document.getElementById('lock-screen');
+      const cardScreen = document.getElementById('card-screen');
+      const unlockForm = document.getElementById('unlock-form');
+      const passwordInput = document.getElementById('password-input');
+      const errorMsg = document.getElementById('error-msg');
+
+      function isValidPassword(val) {
+        const cleaned = val.trim().replace(/\s+/g, '');
+        return cleaned === '4/4' || cleaned === '04/04' || cleaned === '٠٤/٠٤' || cleaned === '٤/٤';
+      }
+
+      unlockForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (isValidPassword(passwordInput.value)) {
+          errorMsg.classList.add('opacity-0');
+          lockScreen.classList.add('hidden');
+          cardScreen.classList.remove('hidden');
+          cardScreen.classList.add('reveal-animation');
+          launchPetalBurst(110);
+          // تشغيل الأغنية تلقائيًا مباشرة عند فتح الصفحة
+          startMusic();
+        } else {
+          errorMsg.classList.remove('opacity-0');
+          lockScreen.classList.remove('shake-error');
+          void lockScreen.offsetWidth;
+          lockScreen.classList.add('shake-error');
+          passwordInput.focus();
+        }
+      });
+
+      // 5. الكابشن القابل للتعديل مع حفظ تلقائي في localStorage
+      const captionEls = document.querySelectorAll('.editable-caption');
+      captionEls.forEach(function (el) {
+        const slot = el.getAttribute('data-slot');
+        const key = 'dalia_bday_caption_' + slot;
+        try {
+          const saved = localStorage.getItem(key);
+          if (saved && saved.trim() !== '') {
+            el.textContent = saved;
+          }
+        } catch (err) {}
+
+        el.addEventListener('input', function () {
+          try {
+            localStorage.setItem(key, el.textContent);
+          } catch (err) {}
+        });
+      });
+
+      // 6. رفع الصور ومعاينتها في نافذة التكبير (Lightbox)
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxCaption = document.getElementById('lightbox-caption');
+      const lightboxClose = document.getElementById('lightbox-close');
+
+      document.querySelectorAll('.photo-upload-input').forEach(function (input) {
+        input.addEventListener('change', function (e) {
+          const file = e.target.files && e.target.files[0];
+          const slot = e.target.getAttribute('data-slot');
+          if (!file || !slot) return;
+
+          const reader = new FileReader();
+          reader.onload = function (ev) {
+            const img = document.getElementById('photo-img-' + slot);
+            const placeholder = document.getElementById('photo-placeholder-' + slot);
+            const changeBtn = document.getElementById('photo-change-' + slot);
+
+            img.src = ev.target.result;
+            img.classList.remove('hidden');
+            placeholder.classList.add('hidden');
+            changeBtn.classList.remove('hidden');
+
+            img.onclick = function () {
+              const currentCaption = document.getElementById('caption-' + slot);
+              lightboxImg.src = ev.target.result;
+              lightboxCaption.textContent = currentCaption ? currentCaption.textContent : '';
+              lightbox.classList.add('active');
+            };
+          };
+          reader.readAsDataURL(file);
+        });
+      });
+
+      function closeLightbox() {
+        lightbox.classList.remove('active');
+      }
+      lightboxClose.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', function (e) {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      // 7. منطق الشمعة التفاعلية
+      const flame = document.getElementById('flame');
+      const smoke = document.getElementById('smoke');
+      const wishMessage = document.getElementById('wish-message');
+      const blowBtn = document.getElementById('blow-btn');
+      const candleTap = document.getElementById('candle-tap');
+      let candleBlown = false;
+
+      function toggleCandle() {
+        if (candleBlown) {
+          candleBlown = false;
+          flame.classList.remove('blown-out');
+          smoke.classList.remove('active');
+          wishMessage.classList.add('hidden');
+          blowBtn.textContent = 'تمنّي أمنية واطفي الشمعة';
+          return;
+        }
+        candleBlown = true;
+        flame.classList.add('blown-out');
+        smoke.classList.remove('active');
+        void smoke.offsetWidth;
+        smoke.classList.add('active');
+        wishMessage.classList.remove('hidden');
+        blowBtn.textContent = 'ولّعي الشمعة تاني';
+        launchPetalBurst(100);
+      }
+
+      blowBtn.addEventListener('click', toggleCandle);
+      candleTap.addEventListener('click', toggleCandle);
+      candleTap.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleCandle();
+        }
+      });
+
+      // 8. أزرار إعادة نثر الورد وإعادة القفل
+      document.getElementById('replay-btn').addEventListener('click', function () {
+        launchPetalBurst(105);
+      });
+
+      document.getElementById('lock-btn').addEventListener('click', function () {
+        stopMusic();
+        closeLightbox();
+        cardScreen.classList.add('hidden');
+        cardScreen.classList.remove('reveal-animation');
+        lockScreen.classList.remove('hidden');
+        passwordInput.value = '';
+        errorMsg.classList.add('opacity-0');
+        candleBlown = false;
+        flame.classList.remove('blown-out');
+        smoke.classList.remove('active');
+        wishMessage.classList.add('hidden');
+        blowBtn.textContent = 'تمنّي أمنية واطفي الشمعة';
+      });
+    })();
+  </script>
+</body>
+</html>
+```
